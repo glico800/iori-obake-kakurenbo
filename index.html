@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>お化けから隠れよう！</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2d2f6b">
+  <meta name="description" content="のぞきに来るお化けから隠れるゲーム。見つかると「ハロー！」って言われるよ。">
+
+  <!-- SNSでシェアしたときのカード -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="いおりゲームズ">
+  <meta property="og:title" content="お化けから隠れよう！">
+  <meta property="og:description" content="のぞきに来るお化けから隠れるゲーム。見つかると「ハロー！」って言われるよ。">
+  <meta property="og:url" content="https://glico800.github.io/iori-obake-kakurenbo/">
+  <meta property="og:image" content="https://glico800.github.io/iori-obake-kakurenbo/ogp.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" class="title">
+  <canvas id="cv" role="img" aria-label="夜の部屋と、のぞきに来るお化け"></canvas>
+
+  <!-- 上に出る表示 -->
+  <header id="hud">
+    <button id="home" type="button"><span>タイトルに</span><span>戻る</span></button>
+    <p id="clock"><span id="pre">あと</span><b id="sec">5:00</b><i id="pts">0点</i></p>
+    <p id="hearts" role="img" aria-label="ハート3個"></p>
+    <button id="mute" type="button" aria-pressed="false" aria-label="音を消す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l5 4v-13l-5 4z" fill="currentColor"/><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+  </header>
+  <canvas id="paint" aria-hidden="true"></canvas>
+  <div id="say" aria-live="polite"></div>
+
+  <!-- 隠れるボタンと、戻るボタン -->
+  <nav id="pad">
+    <button id="hide" type="button">隠れる</button>
+    <button id="out" type="button">戻る</button>
+  </nav>
+
+  <!-- 最初の画面 -->
+  <section id="title">
+    <h1><span>お化けから</span><span>隠れよう！</span></h1>
+    <button id="how" type="button"><span>ゲームの</span><span>やり方を</span><span>知る</span></button>
+    <div>
+      <div id="levels"></div>
+      <small>声：VOICEVOX:ずんだもん、VOICEVOX:四国めたん</small>
+    </div>
+  </section>
+
+  <!-- 途中でやめたレベルを えらんだとき -->
+  <section id="ask">
+    <h2 id="askname"></h2>
+    <div>
+      <button id="cont" class="go" type="button">続きから</button>
+      <button id="fresh" class="sub" type="button">最初から</button>
+      <button id="noask" class="sub" type="button">タイトルに戻る</button>
+    </div>
+  </section>
+
+  <!-- 説明書 -->
+  <aside id="book" aria-label="説明書">
+    <h2>ゲームのやり方</h2>
+    <ol id="pages"></ol>
+    <button id="close" type="button">わかった！</button>
+  </aside>
+
+  <!-- 終わりの画面（失敗と、隠れきったとき） -->
+  <section id="end">
+    <h2 id="word">失敗</h2>
+    <div>
+      <p id="note"></p>
+      <table id="board"></table>
+      <p id="result"></p>
+      <button id="again" class="go" type="button">もう1回</button>
+      <button id="home2" class="sub" type="button">タイトルに戻る</button>
+    </div>
+  </section>
+</main>
+<script src="voice.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
